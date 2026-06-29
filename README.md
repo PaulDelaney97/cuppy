@@ -91,6 +91,10 @@ Update backend/.env values:
 - ANALYSIS_EXECUTION_MODE=sync
 - DJANGO_DEBUG=false
 
+Notes:
+- `ANALYSIS_EXECUTION_MODE=sync` is the default and recommended mode for local development and demos.
+- Redis/Celery are optional unless you explicitly enable async processing.
+
 Run backend:
 
 ```powershell
@@ -101,6 +105,18 @@ python manage.py runserver
 
 Backend URL:
 - http://localhost:8000
+
+### Optional Async Mode (Redis + Celery)
+
+The backend includes an optional async execution path for queued analysis jobs.
+
+Use this mode only if you want background processing:
+- Set `ANALYSIS_EXECUTION_MODE=async`
+- Set `REDIS_URL` in `backend/.env`
+- Run a Redis instance
+- Run a Celery worker using `backend/config/celery.py`
+
+If these are not configured, keep sync mode enabled.
 
 ### 2) Extension Setup
 
