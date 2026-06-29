@@ -12,7 +12,12 @@ class LLMClient:
 
     def analyze_country_sentiment(self, page_text: str, tournament_id: str) -> dict[str, Any]:
         prompt = (
-            "Analyze sentiment for World Cup countries only. "
+            "Analyze sentiment for 2026 World Cup teams only. "
+            "Allowed countryCode values are exactly: "
+            "CAN, MEX, USA, AUS, IRQ, IRN, JPN, JOR, KOR, QAT, SAU, UZB, "
+            "ALG, CPV, COD, CIV, EGY, GHA, MAR, SEN, ZAF, TUN, CUW, HTI, PAN, "
+            "ARG, BRA, COL, ECU, PAR, URU, NZL, AUT, BEL, BIH, CRO, CZE, ENG, "
+            "FRA, GER, NED, NOR, POR, SCO, ESP, SWE, SUI, TUR. "
             "Return strict JSON with fields: countries (array), summary. "
             "For each country include countryCode, countryName, sentimentLabel, "
             "sentimentScore (-1..1), confidenceScore (0..1), favored, rationale, evidenceQuotes."

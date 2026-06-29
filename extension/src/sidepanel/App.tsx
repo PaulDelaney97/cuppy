@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import type { ComponentType, SVGProps } from "react";
+import * as FlagIcons from "country-flag-icons/react/3x2";
 import {
   Alert,
   Box,
@@ -12,6 +14,8 @@ import {
 } from "@mui/material";
 import type { AnalysisResponse, CountrySentimentResult } from "../api/analyses";
 import { EvidenceQuotes } from "./components/EvidenceQuotes";
+import englandFlag from "./flags/england.svg";
+import scotlandFlag from "./flags/scotland.svg";
 
 type PanelState = {
   status: "idle" | "pending" | "completed" | "low_confidence" | "failed";
@@ -28,20 +32,82 @@ const initialState: PanelState = {
   issues: []
 };
 
-const FLAG_BY_COUNTRY_CODE: Record<string, string> = {
-  ARG: "🇦🇷",
-  BRA: "🇧🇷",
-  ENG: "🏴",
-  ESP: "🇪🇸",
-  FRA: "🇫🇷",
-  GER: "🇩🇪",
-  JPN: "🇯🇵",
-  KOR: "🇰🇷",
-  MEX: "🇲🇽",
-  NED: "🇳🇱",
-  POR: "🇵🇹",
-  USA: "🇺🇸"
+const ALPHA2_BY_COUNTRY_CODE: Record<string, string> = {
+  // Co-hosts
+  CAN: "CA",
+  MEX: "MX",
+  USA: "US",
+  // AFC
+  AUS: "AU",
+  IRQ: "IQ",
+  IRN: "IR",
+  JPN: "JP",
+  JOR: "JO",
+  KOR: "KR",
+  QAT: "QA",
+  SAU: "SA",
+  UZB: "UZ",
+  // CAF
+  ALG: "DZ",
+  CPV: "CV",
+  COD: "CD",
+  CIV: "CI",
+  EGY: "EG",
+  GHA: "GH",
+  MAR: "MA",
+  SEN: "SN",
+  ZAF: "ZA",
+  TUN: "TN",
+  // Concacaf
+  CUW: "CW",
+  HTI: "HT",
+  PAN: "PA",
+  // CONMEBOL
+  ARG: "AR",
+  BRA: "BR",
+  COL: "CO",
+  ECU: "EC",
+  PAR: "PY",
+  URU: "UY",
+  // OFC
+  NZL: "NZ",
+  // UEFA
+  AUT: "AT",
+  BEL: "BE",
+  BIH: "BA",
+  CRO: "HR",
+  CZE: "CZ",
+  ENG: "GB",
+  ESP: "ES",
+  FRA: "FR",
+  GER: "DE",
+  NED: "NL",
+  NOR: "NO",
+  POR: "PT",
+  SCO: "GB",
+  SWE: "SE",
+  SUI: "CH",
+  TUR: "TR",
 };
+
+function Flag({ code, label }: { code: string; label: string }) {
+  if (code === "ENG" || code === "SCO") {
+    const src = code === "ENG" ? englandFlag : scotlandFlag;
+    return <img src={src} alt={`${label} flag`} style={{ width: 20, height: 14, borderRadius: 2 }} />;
+  }
+
+  const alpha2 = ALPHA2_BY_COUNTRY_CODE[code];
+  if (!alpha2) {
+    return <span aria-label={`${label} flag`}>🌍</span>;
+  }
+
+  const FlagComponent = FlagIcons[alpha2 as keyof typeof FlagIcons] as ComponentType<SVGProps<SVGSVGElement>>;
+  if (!FlagComponent) {
+    return <span aria-label={`${label} flag`}>🌍</span>;
+  }
+
+  return <FlagComponent title={`${label} flag`} style={{ width: 20, height: 14, borderRadius: 2 }} />;
+}
 
 function parseHost(url: string | undefined): string {
   if (!url) {
@@ -194,7 +260,7 @@ export default function App() {
                   <Box key={country.countryCode}>
                     <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 0.5 }}>
                       <Typography variant="body2" fontWeight={600}>
-                        {FLAG_BY_COUNTRY_CODE[country.countryCode] ?? "🌍"} {country.countryName}
+                        <Flag code={country.countryCode} label={country.countryName} /> {country.countryName}
                       </Typography>
                       <Chip size="small" label={`${score}%`} color={country.favored ? "primary" : "default"} />
                     </Stack>
@@ -234,7 +300,7 @@ export default function App() {
                 {state.countries.map((country) => (
                   <Box key={`details-${country.countryCode}`}>
                     <Typography variant="body2" fontWeight={700} sx={{ mb: 0.5 }}>
-                      {FLAG_BY_COUNTRY_CODE[country.countryCode] ?? "🌍"} {country.countryName}
+                      <Flag code={country.countryCode} label={country.countryName} /> {country.countryName}
                     </Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
                       {country.rationale || "No rationale provided."}

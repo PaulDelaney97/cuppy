@@ -2,8 +2,21 @@ import hashlib
 from typing import Any
 
 
-WORLD_CUP_COUNTRY_CODES = {
-    "ARG", "BRA", "ENG", "FRA", "GER", "ESP", "NED", "POR", "USA", "MEX", "JPN", "KOR",
+WORLD_CUP_2026_TEAM_CODES = {
+    # Co-hosts
+    "CAN", "MEX", "USA",
+    # AFC
+    "AUS", "IRQ", "IRN", "JPN", "JOR", "KOR", "QAT", "SAU", "UZB",
+    # CAF
+    "ALG", "CPV", "COD", "CIV", "EGY", "GHA", "MAR", "SEN", "ZAF", "TUN",
+    # Concacaf
+    "CUW", "HTI", "PAN",
+    # CONMEBOL
+    "ARG", "BRA", "COL", "ECU", "PAR", "URU",
+    # OFC
+    "NZL",
+    # UEFA
+    "AUT", "BEL", "BIH", "CRO", "CZE", "ENG", "FRA", "GER", "NED", "NOR", "POR", "SCO", "ESP", "SWE", "SUI", "TUR",
 }
 
 LOW_CONFIDENCE_THRESHOLD = 0.55
@@ -23,7 +36,7 @@ def normalize_countries(raw_countries: Any) -> list[dict[str, Any]]:
             continue
 
         code = (item.get("countryCode") or "").upper().strip()
-        if code not in WORLD_CUP_COUNTRY_CODES:
+        if code not in WORLD_CUP_2026_TEAM_CODES:
             continue
 
         item["countryCode"] = code
