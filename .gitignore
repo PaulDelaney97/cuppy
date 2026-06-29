@@ -4,3 +4,10 @@ backend/.venv/
 extension/node_modules/
 __pycache__/
 *.pyc
+
+# Local-only agent/spec tooling files
+.specify/
+.github/agents/
+.github/prompts/
+.github/copilot-instructions.md
+.vscode/settings.json

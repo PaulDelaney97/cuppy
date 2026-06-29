@@ -20,6 +20,12 @@ This project focuses on a complete browser-extension workflow:
 - LLM-backed structured analysis
 - Contract + integration testing on backend and extension
 
+## Development Process
+
+This project was implemented with a spec-driven development workflow using GitHub Spec Kit.
+
+Feature requirements, contracts, and implementation tasks were defined first, then built incrementally with contract and integration tests across backend and extension layers.
+
 ## Architecture
 
 ```mermaid
@@ -168,15 +174,6 @@ Recommended hardening for internet-facing deployments:
 - Add request/usage monitoring alerts
 - Keep OpenAI spend caps enabled
 
-## Deployment Notes
-
-General deployment options:
-- Host backend publicly (Render, Fly, Cloud Run, etc.)
-- Keep extension as unpacked install for development, or publish via Chrome Web Store
-
-Operational note for free-tier hosts:
-- First request may be slower after idle periods.
-
 ## Known Limitations
 
 - World Cup team detection is bounded by configured country list in pipeline
@@ -185,4 +182,6 @@ Operational note for free-tier hosts:
 
 ## License
 
-This repository currently does not include a license file. Add one before public distribution if needed.
+This project is licensed under the MIT License.
+
+See [LICENSE](LICENSE) for details.
