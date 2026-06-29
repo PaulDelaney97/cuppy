@@ -1,9 +1,10 @@
-Cuppy_API_Key.txt
 backend/.env
 backend/.venv/
 extension/node_modules/
 __pycache__/
 *.pyc
+backend/db.sqlite3
+extension/dist/
 
 # Local-only agent/spec tooling files
 .specify/
