@@ -1,0 +1,190 @@
+openapi: 3.0.3
+info:
+  title: World Cup Sentiment Analyzer API
+  version: 0.1.0
+  description: API contract for Chrome side panel sentiment analysis by country with evidence quotes.
+servers:
+  - url: https://api.example.com
+paths:
+  /api/v1/analyses:
+    post:
+      summary: Submit page content for analysis
+      operationId: createAnalysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAnalysisRequest'
+      responses:
+        '202':
+          description: Analysis accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateAnalysisResponse'
+        '400':
+          description: Invalid payload
+  /api/v1/analyses/{analysisId}:
+    get:
+      summary: Retrieve analysis status and results
+      operationId: getAnalysis
+      parameters:
+        - in: path
+          name: analysisId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Analysis status and result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisResponse'
+        '404':
+          description: Analysis not found
+components:
+  schemas:
+    CreateAnalysisRequest:
+      type: object
+      required:
+        - pageUrl
+        - pageTitle
+        - pageText
+        - tournamentId
+      properties:
+        pageUrl:
+          type: string
+          format: uri
+          maxLength: 2048
+        pageTitle:
+          type: string
+          maxLength: 512
+        pageText:
+          type: string
+          minLength: 200
+        tournamentId:
+          type: string
+          example: wc-2026
+        language:
+          type: string
+          example: en
+    CreateAnalysisResponse:
+      type: object
+      required:
+        - analysisId
+        - status
+      properties:
+        analysisId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending]
+        submittedAt:
+          type: string
+          format: date-time
+    AnalysisResponse:
+      type: object
+      required:
+        - analysisId
+        - status
+      properties:
+        analysisId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, completed, low_confidence, failed]
+        pageUrl:
+          type: string
+          format: uri
+        summary:
+          type: string
+        processingTimeMs:
+          type: integer
+          minimum: 0
+        countries:
+          type: array
+          items:
+            $ref: '#/components/schemas/CountrySentimentResult'
+        issues:
+          type: array
+          items:
+            $ref: '#/components/schemas/AnalysisIssue'
+    CountrySentimentResult:
+      type: object
+      required:
+        - countryCode
+        - countryName
+        - sentimentLabel
+        - sentimentScore
+        - confidenceScore
+        - favored
+      properties:
+        countryCode:
+          type: string
+          example: BRA
+        countryName:
+          type: string
+          example: Brazil
+        sentimentLabel:
+          type: string
+          enum: [positive, neutral, negative]
+        sentimentScore:
+          type: number
+          minimum: -1
+          maximum: 1
+        confidenceScore:
+          type: number
+          minimum: 0
+          maximum: 1
+        favored:
+          type: boolean
+        rationale:
+          type: string
+        evidenceQuotes:
+          type: array
+          items:
+            $ref: '#/components/schemas/EvidenceQuote'
+    EvidenceQuote:
+      type: object
+      required:
+        - quoteText
+        - relevanceScore
+      properties:
+        quoteText:
+          type: string
+          maxLength: 500
+        startOffset:
+          type: integer
+          minimum: 0
+        endOffset:
+          type: integer
+          minimum: 1
+        relevanceScore:
+          type: number
+          minimum: 0
+          maximum: 1
+    AnalysisIssue:
+      type: object
+      required:
+        - issueType
+        - message
+        - recoverable
+      properties:
+        issueType:
+          type: string
+          enum:
+            - extraction_error
+            - timeout
+            - no_country_detected
+            - low_confidence
+            - model_error
+            - validation_error
+        message:
+          type: string
+        recoverable:
+          type: boolean

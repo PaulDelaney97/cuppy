@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Cuppy World Cup Sentiment Analyzer",
+  "version": "0.1.0",
+  "description": "Analyze page sentiment per World Cup country from the side panel.",
+  "permissions": ["storage", "activeTab", "scripting", "sidePanel"],
+  "host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["src/content/extract-article.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "dist/index.html"
+  },
+  "action": {
+    "default_title": "Open Cuppy Side Panel"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src http://localhost:8000 https://api.openai.com"
+  }
+}

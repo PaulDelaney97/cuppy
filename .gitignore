@@ -1,0 +1,6 @@
+Cuppy_API_Key.txt
+backend/.env
+backend/.venv/
+extension/node_modules/
+__pycache__/
+*.pyc
