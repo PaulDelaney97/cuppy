@@ -48,7 +48,22 @@ flowchart LR
 
 - backend: Django API, analysis pipeline, persistence, tests
 - extension: Manifest V3 extension, side panel UI, background/content scripts, tests
+- media: GIF demo assets used in this README
 - specs: product spec, contracts, planning docs
+
+## Demo
+
+### Analysis Flow
+
+![Cuppy analysis flow](media/cuppy_analysis.gif)
+
+### No Sentiment Found
+
+![Cuppy no sentiment found](media/cuppy_no_sentiment_found.gif)
+
+### Non-HTTP Page Handling
+
+![Cuppy non-http page handling](media/cuppy_non_http_page.gif)
 
 ## Features
 
